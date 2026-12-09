@@ -1,0 +1,100 @@
+# 站点配置。PaperMod 的参数名区分大小写，以 themes/PaperMod/layouts 里的引用为准。
+baseURL: https://congliqiang.github.io/
+title: 一名码农的自我修养
+theme: PaperMod
+
+pagination:
+  pagerSize: 10
+
+enableRobotsTXT: true
+buildDrafts: false          # draft: true 的文章永远不会被构建
+buildFuture: false
+buildExpired: false
+enableEmoji: true
+hasCJKLanguage: true
+
+defaultContentLanguage: zh   # 对应主题自带的 i18n/zh.yaml
+locale: zh
+
+mainSections: [posts]
+
+outputs:
+  home: [HTML, RSS, JSON]    # JSON 供主题的前端搜索使用
+
+params:
+  env: production
+  author: mrcc_小丛
+  description: 一名 Go 后端开发的技术博客：搜索、分发、支付、激励中心、用户、设备、推送
+  defaultTheme: auto
+  DateFormat: "2006-01-02"
+
+  ShowShareButtons: false
+  ShowReadingTime: true
+  ShowWordCount: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowRssButtonInSectionTermList: true
+  ShowToc: true
+  TocOpen: false
+  disableScrollToTop: false
+  disableSpecial1stPost: false
+  comments: false
+  hideSummary: false
+
+  assets:
+    favicon: /favicon-32x32.png
+
+  profileMode:
+    enabled: true
+    title: mrcc_小丛
+    subtitle: Go 后端开发 · 搜索 / 分发 / 支付 / 激励中心 / 用户 / 设备 / 推送
+    imageUrl: img/avatar.jpg      # 相对 assets/ 目录
+    imageTitle: mrcc_小丛
+    buttons:
+      - name: 专栏与选题
+        url: /roadmap/
+      - name: 关于
+        url: /about/
+
+  socialIcons:
+    - name: github
+      url: https://github.com/congliqiang
+
+menu:
+  main:
+    - identifier: roadmap
+      name: 专栏与选题
+      url: /roadmap/
+      weight: 1
+    - identifier: categories
+      name: 分类
+      url: /categories/
+      weight: 2
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 3
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 4
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 5
+    - identifier: about
+      name: 关于
+      url: /about/
+      weight: 6
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: false               # 不允许文章里写内联 HTML
+    extensions:
+      typographer:
+        disable: true              # 否则 --slaveof 会被排成 –slaveof
+      linkify: false
+  highlight:
+    noClasses: false               # PaperMod 深色模式下的代码高亮需要
